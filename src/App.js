@@ -1,24 +1,51 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import GlobalStyles from './styles/GlobalStyles';
+import ContatoForm from './components/ContatoForm';
+import ContatoLista from './components/ContatoLista';
+import styled from 'styled-components';
+
+const Container = styled.div`
+  max-width: 800px;
+  margin: 0 auto;
+`;
+
+const Header = styled.header`
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  }
+
+  p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+  }
+`;
 
 function App() {
+  const [contatoEditando, setContatoEditando] = useState(null);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <GlobalStyles />
+      <Container>
+        <Header>
+          <h1>📇 Lista de Contatos</h1>
+          <p>Gerencie seus contatos de forma simples e eficiente</p>
+        </Header>
+
+        <ContatoForm 
+          contatoEditando={contatoEditando}
+          setContatoEditando={setContatoEditando}
+        />
+
+        <ContatoLista onEditar={setContatoEditando} />
+      </Container>
+    </>
   );
 }
 
